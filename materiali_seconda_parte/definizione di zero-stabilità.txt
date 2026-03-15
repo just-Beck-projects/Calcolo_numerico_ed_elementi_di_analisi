@@ -1,0 +1,25 @@
+definizione di zero-stabilità
+
+Un metodo numerico per l'approssimazione del problema di Cauchy è zero-stabile se eistono h0 > 0, C >0 ed epsilon_0 > 0 tali che,
+ per ogni h appartenente all'intervallo (0, h0] e per ogni epsilon appartenente all'intervallo (0, epsilon_0), allora
+
+il modulo di rho_n è minore o uguale a epsilon, per ogni valore di n da 0 a Nh.
+
+Ciò implica che il modulo della differenza tra z_n e u_n sia minore o uguale al prodotto tra C ed epsilon, per ogni valore di n da 0 a Nh.
+
+[in altre parole: un metodo è zero-stabile se (per h, epsilon piccoli e su intervalli limitati), la differenza tra zn e un è controllata dall'ampiezza della perturbazione stessa]
+
+notazione utilizzata:
+- rho_n è la perturbazione prodotta all'istante tn
+- zn è la soluzione ottenuta con il metodo numerico perturbato all'istante tn
+- un è la soluzione ottenuta con il metodo numerico perturbato all'istante tn
+- h è il passo di discretizzazione dell'intervallo
+- Nh è il numero di sottointervalli
+- epsilon indica l'ampiezza massima della perturbazione
+- C è una costante positiva indipendente da h, ma dipendente dall'intervallo di definizione del problema, cioè |I| =  tf - t0 (con tf e t0 rispettivamente istante finale e iniziale)
+
+Nel caso del metodo di Eulero in avanti(o all'indietro o Heun o CK), se f(t,y) è lipschitz-continua rispetto al secondo argomento (cioè y), allora il metodo è zero-stabile. 
+F(t,y) si dice lipschitz-continua rispetto a y se esiste una costante L >= 0 (costante di Lipschitz) tale che
+|f(t,y1) - f(t,y2)|<= L*|y1-y2|.
+Se questa proprietà è garantita, allora la costante C della zero stabilità è
+C = (1 + T) * exp(T*L), con T = |I|, definito precedentemente
